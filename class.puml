@@ -1,0 +1,85 @@
+"@startuml diagramme de classe"
+left to right direction
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+class Client {
+    idClient : int
+    nom : String
+    prenom : String
+    email : String
+    motDePasse : String
+}
+
+class Gerant {
+    idGerant : int
+    nom : String
+    prenom : String
+    email : String
+}
+
+class Panier {
+    idPanier : int
+    montantTotal : double
+}
+
+class LignePanier {
+    quantite : int
+}
+
+class Plat {
+    idPlat : int
+    nom : String
+    description : String
+    prix : double
+}
+
+class Commande {
+    idCommande : int
+    dateCommande : Date
+    statut : String
+    montantTotal : double
+}
+
+class LigneCommande {
+    quantite : int
+}
+
+class Paiement {
+    idPaiement : int
+    datePaiement : Date
+    montant : double
+    modePaiement : String
+    statut : String
+}
+
+class Livreur {
+    idLivreur : int
+    nom : String
+    telephone : String
+}
+
+'==========================
+' Associations
+'==========================
+
+Client "1" -- "1" Panier : possède
+
+Panier "1" -- "1..*" LignePanier : contient
+
+LignePanier "*" -- "1" Plat
+
+Client "1" -- "0..*" Commande : passe
+
+Commande "1" -- "1..*" LigneCommande : contient
+
+LigneCommande "*" -- "1" Plat
+
+Commande "1" -- "1" Paiement : est payée par
+
+Commande "0..*" -- "1" Livreur : est livrée par
+
+Gerant "1" -- "0..*" Plat : gère
+
+@enduml

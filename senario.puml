@@ -1,0 +1,28 @@
+@startuml
+
+actor Client
+
+participant "index.php" as Index
+participant Router
+participant "CommandeController" as Controller
+participant "CommandeValidator" as Validator
+participant "CommandeModel" as Model
+database "Base de données" as BD
+
+Client -> Index : Valider la commande
+Index -> Router : Requête HTTP
+Router -> Controller : passerCommande()
+
+Controller -> Validator : valider(données)
+Validator --> Controller : Données valides
+
+Controller -> Model : creerCommande()
+
+Model -> BD : INSERT Commande
+BD --> Model : OK
+
+Model --> Controller : Commande créée
+Controller --> Index : Vue de confirmation
+Index --> Client : Commande enregistrée
+
+@enduml

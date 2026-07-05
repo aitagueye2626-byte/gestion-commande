@@ -1,0 +1,24 @@
+@startuml
+actor "Gérant" as Gerant
+participant "Système" as Systeme
+database "Base de données" as BD
+actor Livreur
+
+Gerant -> Systeme : Choisir une commande prête
+
+Systeme -> BD : Rechercher les livreurs disponibles
+
+BD --> Systeme : Liste des livreurs
+
+Systeme --> Gerant : Afficher la liste
+
+Gerant -> Systeme : Sélectionner un livreur
+
+Systeme -> BD : Affecter le livreur
+Systeme -> BD : Modifier le statut\n"En livraison"
+
+BD --> Systeme : Mise à jour effectuée
+
+Systeme --> Livreur : Notification\nNouvelle livraison
+
+@enduml

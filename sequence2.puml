@@ -1,0 +1,20 @@
+"@startuml sequence 2"
+actor Client
+participant "Système" as Systeme
+participant "Système bancaire" as Banque
+database "Base de données" as BD
+
+Client -> Systeme : Choisir "Payer"
+
+Systeme -> Banque : Envoyer les informations\n de paiement
+
+Banque --> Systeme : Paiement accepté
+
+Systeme -> BD : Modifier le statut\n"Payée"
+
+BD --> Systeme : Mise à jour effectuée
+
+Systeme --> Client : Paiement confirmé
+Systeme --> Client : Générer le reçu
+
+@enduml
