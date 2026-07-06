@@ -80,7 +80,7 @@ function passerCommandeClient(array $client, array $plats, array &$commandes): v
     $panier = [];
 
     while (true) {
-        afficherPlatsMenuMenu($plats);
+        afficherPlatsMenu($plats);
         $choixPlat = demanderTexte("Choisir un plat (0 pour terminer) : ");
 
         if ($choixPlat === '0') {
